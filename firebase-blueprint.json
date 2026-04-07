@@ -1,0 +1,73 @@
+
+{
+  "entities": {
+    "Team": {
+      "title": "Team",
+      "description": "Información persistente de un equipo de fútbol con su plantilla de jugadores y control de propiedad",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nombre oficial del club" },
+        "logoUrl": { "type": "string", "description": "Imagen en base64 o URL del escudo" },
+        "players": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "photoUrl": { "type": "string" }
+            }
+          }
+        },
+        "ownerId": { "type": "string", "description": "UID del usuario que gestiona este equipo" },
+        "createdAt": { "type": "number", "description": "Timestamp de creación" }
+      },
+      "required": ["name", "ownerId"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Registro histórico de un partido finalizado",
+      "type": "object",
+      "properties": {
+        "homeTeamName": { "type": "string" },
+        "awayTeamName": { "type": "string" },
+        "homeLogoUrl": { "type": "string" },
+        "awayLogoUrl": { "type": "string" },
+        "homeScore": { "type": "number" },
+        "awayScore": { "type": "number" },
+        "events": { "type": "array" },
+        "aiSummary": { "type": "string" },
+        "date": { "type": "number" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["homeTeamName", "awayTeamName", "homeScore", "awayScore", "date", "ownerId"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Identificador de privilegios de administrador para el sistema SRFC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": [
+      "password"
+    ]
+  },
+  "firestore": {
+    "/teams/{teamId}": {
+      "schema": "Team",
+      "description": "Equipos de fútbol. Lectura pública. Creación permitida a usuarios autenticados. Edición permitida al creador. Eliminación restringida al administrador."
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Partidos guardados. Lectura pública. Creación permitida a usuarios autenticados."
+    },
+    "/roles_admin/{userId}": {
+      "schema": "AdminRole",
+      "description": "Control de privilegios de Administrador."
+    }
+  }
+}
